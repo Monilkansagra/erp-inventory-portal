@@ -1,0 +1,42 @@
+﻿@model SalesOrder
+
+
+@{
+    ViewData["Title"] = Model.SalesOrderId == 0 ? "Add SalesOrder" : "Edit SalesOrderId";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+
+    <form asp-action="AddEdit" asp-controller="SalesOrder" method="post">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <input type="hidden" asp-for="SalesOrderId" />
+        @* <input type="hidden" asp-for="CreatedDate" /> *@
+
+        <div class="mb-3">
+            <label asp-for="CustomerId" class="form-label"></label>
+            <select asp-for="CustomerId" asp-items="ViewBag.customerList" class="form-control" required>
+                <option value="">-- Select Customer --</option>
+            </select>
+            <span asp-validation-for="CustomerId" class="text-danger"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <label asp-for="OrderDate" class="form-label"></label>
+            <input asp-for="OrderDate" class="form-control" />
+            <span asp-validation-for="OrderDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="TotalAmount" class="form-label"></label>
+            <input asp-for="TotalAmount" class="form-control" />
+            <span asp-validation-for="TotalAmount" class="text-danger"></span>
+        </div>
+
+
+        <button type="submit" class="btn btn-primary">@(Model.SalesOrderId == 0 ? "Add" : "Update")</button>
+        <a asp-action="SalesOrderList" class="btn btn-secondary">Back</a>
+    </form>
+</div>

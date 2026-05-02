@@ -1,0 +1,75 @@
+﻿@model OrderItem
+
+@{
+    ViewData["Title"] = Model.OrderItemId > 0 ? "Edit Order Item" : "Add Order Item";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+
+    <form asp-action="AddEdit" method="post">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @Html.HiddenFor(m => m.OrderItemId)
+
+        <!-- Product Dropdown -->
+        <div class="form-group mb-3">
+            <label asp-for="ProductId" class="form-label"></label>
+            @Html.DropDownListFor(
+            m => m.ProductId,
+                        (SelectList)ViewBag.ProductList,
+                        "-- Select Product --",
+                        new { @class = "form-control" }
+                        )
+            <span asp-validation-for="ProductId" class="text-danger"></span>
+        </div>
+
+        <!-- Quantity -->
+        <div class="form-group mb-3">
+            <label asp-for="Quantity" class="form-label"></label>
+            <input asp-for="Quantity" class="form-control" type="number" min="1" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+
+        <!-- Unit Price -->
+        <div class="form-group mb-3">
+            <label asp-for="UnitPrice" class="form-label"></label>
+            <input asp-for="UnitPrice" class="form-control" type="number" step="0.01" min="0.01" />
+            <span asp-validation-for="UnitPrice" class="text-danger"></span>
+        </div>
+       
+        <!-- PurchaseOrder Dropdown -->
+        <div class="form-group mb-3">
+            <label asp-for="PurchaseOrderId" class="form-label"></label>
+            @Html.DropDownListFor(m => m.PurchaseOrderId,
+                        (SelectList)ViewBag.PurchaseOrderList,
+                        "-- Select PurchaseOrder Id --",
+                        new { @class = "form-control" })
+            <span asp-validation-for="PurchaseOrderId" class="text-danger"></span>
+        </div>
+
+        <!-- SalesOrder Dropdown -->
+        <div class="form-group mb-3">
+            <label asp-for="SalesOrderId" class="form-label"></label>
+            @Html.DropDownListFor(m => m.SalesOrderId,
+                        (SelectList)ViewBag.SalesOrderList,
+                        "-- Select SalesOrder Id --",
+                        new { @class = "form-control" })
+            <span asp-validation-for="SalesOrderId" class="text-danger"></span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">
+                @(Model.OrderItemId > 0 ? "Update" : "Create")
+            </button>
+            <a asp-action="OrderItemList" class="btn btn-secondary">Back to List</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

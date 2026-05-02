@@ -1,0 +1,68 @@
+﻿@model API_CONSUME.Models.StockTransaction
+
+@{
+    ViewData["Title"] = Model.TransactionId == 0 ? "Add Stock Transaction" : "Edit Stock Transaction";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+
+    <form asp-action="AddEdit" asp-controller="StockTransaction" method="post">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <!-- Hidden field for ID -->
+        <input type="hidden" asp-for="TransactionId" />
+
+        <!-- Product Dropdown -->
+        <div class="mb-3">
+            <label asp-for="ProductId" class="form-label"></label>
+            <select asp-for="ProductId" asp-items="ViewBag.productList" class="form-control" required>
+                <option value="">-- Select Product --</option>
+            </select>
+            <span asp-validation-for="ProductId" class="text-danger"></span>
+        </div>
+
+        <!-- Quantity Change -->
+        <div class="mb-3">
+            <label asp-for="QuantityChange" class="form-label"></label>
+            <input asp-for="QuantityChange" class="form-control" type="number" min="1" required />
+            <span asp-validation-for="QuantityChange" class="text-danger"></span>
+        </div>
+
+        <!-- Reference Id (optional) -->
+        <div class="mb-3">
+            <label asp-for="ReferenceId" class="form-label"></label>
+            <input asp-for="ReferenceId" class="form-control" type="number" />
+            <span asp-validation-for="ReferenceId" class="text-danger"></span>
+        </div>
+
+        <!-- Transaction Type -->
+        <div class="mb-3">
+            <label asp-for="TransactionType" class="form-label"></label>
+            <select asp-for="TransactionType" class="form-control" required>
+                <option value="">-- Select Type --</option>
+                <option value="IN">IN</option>
+                <option value="OUT">OUT</option>
+            </select>
+            <span asp-validation-for="TransactionType" class="text-danger"></span>
+        </div>
+
+        <!-- Transaction Date -->
+        <div class="mb-3">
+            <label asp-for="TransactionDate" class="form-label"></label>
+            <input asp-for="TransactionDate" class="form-control" type="date" />
+            <span asp-validation-for="TransactionDate" class="text-danger"></span>
+        </div>
+
+        <!-- Buttons -->
+        <button type="submit" class="btn btn-primary">
+            @(Model.TransactionId == 0 ? "Add" : "Update")
+        </button>
+        <a asp-action="StockTransactionList" class="btn btn-secondary">Back</a>
+    </form>
+</div>
+
+@section Scripts {
+    <!-- client-side validation -->
+    <partial name="_ValidationScriptsPartial" />
+}

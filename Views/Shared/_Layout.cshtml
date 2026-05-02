@@ -1,0 +1,764 @@
+﻿<!-- =========================================================
+* Enhanced Dashboard Design - Redesigned UI
+* Based on Argon Dashboard - v1.1.2
+* Original Product: https://www.creative-tim.com/product/argon-dashboard
+* Copyright 2020 Creative Tim (https://www.creative-tim.com)
+* Licensed under MIT
+* UI Redesign with modern aesthetics
+========================================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Argon Dashboard - Free Dashboard for Bootstrap 4 by Creative Tim</title>
+
+    <!-- Favicon -->
+    <link href="~/assets/img/brand/favicon.png" rel="icon" type="image/png">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="~/assets/js/plugins/nucleo/css/nucleo.css" rel="stylesheet" />
+    <link href="~/assets/js/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
+
+    <!-- CSS Files -->
+    <link href="~/assets/css/argon-dashboard.css?v=1.1.2" rel="stylesheet" />
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --sidebar-bg: #1a1d2e;
+            --sidebar-hover: #252938;
+            --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f8f9fe;
+        }
+
+        /* Modern Sidebar */
+        #sidenav-main {
+            background: var(--sidebar-bg);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+            width: 280px;
+        }
+
+        .navbar-brand {
+            padding: 1.5rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-brand-img {
+            max-height: 3rem;
+        }
+
+        .navbar-nav .nav-item {
+            margin: 0.25rem 1rem;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar-nav .nav-link {
+            padding: 0.875rem 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link i {
+            font-size: 1.1rem;
+            margin-right: 0.875rem;
+            width: 24px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-item:hover {
+            transform: translateX(5px);
+        }
+
+        .navbar-nav .nav-link:hover {
+            background: var(--sidebar-hover);
+            color: #fff;
+        }
+
+        .navbar-nav .nav-link:hover i {
+            color: #667eea;
+        }
+
+        .navbar-nav .nav-item.active .nav-link {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .navbar-nav .nav-item.active .nav-link i {
+            color: #fff;
+        }
+
+        .navbar-heading {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Top Navbar */
+        #navbar-main {
+            background: transparent;
+            box-shadow: none;
+            backdrop-filter: blur(10px);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+        }
+
+        .navbar-search {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .navbar-search .input-group {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-search .input-group:focus-within {
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-search input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 0.75rem 1.25rem;
+        }
+
+        .navbar-search input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .navbar-search .input-group-text {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 0.75rem 1.25rem;
+        }
+
+        .navbar-nav .avatar {
+            width: 42px;
+            height: 42px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover .avatar {
+            border-color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: #f8f9fe;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            box-shadow: var(--hover-shadow);
+            transform: translateY(-5px);
+        }
+
+        .card-stats {
+            position: relative;
+            overflow: visible;
+        }
+
+        .card-stats .icon {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .card-stats:hover .icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .icon-shape.bg-danger {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .icon-shape.bg-warning {
+            background: linear-gradient(135deg, #fdeb71 0%, #f8d800 100%);
+        }
+
+        .icon-shape.bg-yellow {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .icon-shape.bg-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            padding: 0.5rem;
+        }
+
+        .dropdown-item {
+            border-radius: 8px;
+            padding: 0.65rem 1rem;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            margin-right: 0.5rem;
+        }
+
+        .dropdown-header {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dropdown-divider {
+            margin: 0.5rem 0;
+            border-color: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Pro Badge */
+        .active-pro .nav-link {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .active-pro .nav-link:hover {
+            transform: scale(1.05);
+        }
+
+        /* Scrollbar */
+        .navbar-collapse::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .navbar-collapse::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar-collapse::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .navbar-collapse::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Mobile Adjustments */
+        @@media (max-width: 768px) {
+            #sidenav-main {
+                width: 100%;
+            }
+
+            .navbar-search {
+                max-width: 100%;
+            }
+        }
+
+        /* Animations */
+        @@keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: slideIn 0.5s ease;
+        }
+    </style>
+</head>
+
+<body class="">
+    <!-- Sidenav -->
+    <nav class="navbar navbar-vertical fixed-left navbar-expand-md navbar-light" id="sidenav-main">
+        <div class="container-fluid">
+            <!-- Toggler -->
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#sidenav-collapse-main"
+                    aria-controls="sidenav-main" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Brand -->
+            <a class="navbar-brand pt-0" href="~/index.html">
+                <img src="~/assets/img/brand/blue.png" class="navbar-brand-img" alt="...">
+            </a>
+
+            <!-- User (mobile only) -->
+            <ul class="nav align-items-center d-md-none">
+                <li class="nav-item dropdown">
+                    <a class="nav-link nav-link-icon" href="#" role="button" data-toggle="dropdown"
+                       aria-haspopup="true" aria-expanded="false">
+                        <i class="ni ni-bell-55"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-arrow dropdown-menu-right">
+                        <a class="dropdown-item" href="#">Action</a>
+                        <a class="dropdown-item" href="#">Another action</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#">Something else here</a>
+                    </div>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" role="button" data-toggle="dropdown"
+                       aria-haspopup="true" aria-expanded="false">
+                        <div class="media align-items-center">
+                            <span class="avatar avatar-sm rounded-circle">
+                                <img alt="Image placeholder" src="~/assets/img/theme/team-1-800x800.jpg">
+                            </span>
+                        </div>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-arrow dropdown-menu-right">
+                        <div class="dropdown-header noti-title">
+                            <h6 class="text-overflow m-0">Welcome!</h6>
+                        </div>
+                        <a class="dropdown-item" asp-action="UserProfile" asp-controller="User">
+                            <i class="ni ni-single-02"></i> <span>My profile</span>
+                        </a>
+                        <a href="~/examples/profile.html" class="dropdown-item">
+                            <i class="ni ni-settings-gear-65"></i> <span>Settings</span>
+                        </a>
+                        <a href="~/examples/profile.html" class="dropdown-item">
+                            <i class="ni ni-calendar-grid-58"></i> <span>Activity</span>
+                        </a>
+                        <a href="~/examples/profile.html" class="dropdown-item">
+                            <i class="ni ni-support-16"></i> <span>Support</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#!" class="dropdown-item">
+                            <i class="ni ni-user-run"></i> <span>Logout</span>
+                        </a>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Collapse -->
+            <div class="collapse navbar-collapse" id="sidenav-collapse-main">
+                <!-- Collapse header -->
+                <div class="navbar-collapse-header d-md-none">
+                    <div class="row">
+                        <div class="col-6 collapse-brand">
+                            <a href="~/index.html">
+                                <img src="~/assets/img/brand/blue.png">
+                            </a>
+                        </div>
+                        <div class="col-6 collapse-close">
+                            <button type="button" class="navbar-toggler" data-toggle="collapse"
+                                    data-target="#sidenav-collapse-main" aria-controls="sidenav-main"
+                                    aria-expanded="false" aria-label="Toggle sidenav">
+                                <span></span>
+                                <span></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search (mobile only) -->
+                <form class="mt-4 mb-3 d-md-none">
+                    <div class="input-group input-group-rounded input-group-merge">
+                        <input type="search" class="form-control form-control-rounded form-control-prepended"
+                               placeholder="Search" aria-label="Search">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">
+                                <span class="fa fa-search"></span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Navigation -->
+                <ul class="navbar-nav">
+                    <li class="nav-item active">
+                        <a class="nav-link active" asp-action="Index" asp-controller="Dashboard">
+                            <i class="ni ni-tv-2 text-primary"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Index" asp-controller="Category">
+                            <i class="ni ni-tag text-primary"></i> Category
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Index" asp-controller="Customer">
+                            <i class="ni ni-single-02 text-primary"></i> Customer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="OrderItemList" asp-controller="OrderItem">
+                            <i class="ni ni-cart text-primary"></i> OrderItem
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Index" asp-controller="Product">
+                            <i class="ni ni-box-2 text-primary"></i> Product
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="PurchaseOrderList" asp-controller="PurchaseOrder">
+                            <i class="ni ni-delivery-fast text-primary"></i> PurchaseOrder
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="SalesOrderList" asp-controller="SalesOrder">
+                            <i class="ni ni-send text-primary"></i> SalesOrder
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="StockTransactionList" asp-controller="StockTransaction">
+                            <i class="ni ni-chart-bar-32 text-primary"></i> StockTransaction
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="SupplierList" asp-controller="Supplier">
+                            <i class="ni ni-building text-primary"></i> Supplier
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="UserList" asp-controller="User">
+                            <i class="ni ni-circle-08 text-primary"></i> User
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Divider -->
+                <hr class="my-3">
+
+                <!-- Heading -->
+                <h6 class="navbar-heading text-muted">Documentation</h6>
+
+                <!-- Docs -->
+                <ul class="navbar-nav mb-md-3">
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="https://demos.creative-tim.com/argon-dashboard/docs/getting-started/overview.html">
+                            <i class="ni ni-spaceship"></i> Getting started
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="https://demos.creative-tim.com/argon-dashboard/docs/foundation/colors.html">
+                            <i class="ni ni-palette"></i> Foundation
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="https://demos.creative-tim.com/argon-dashboard/docs/components/alerts.html">
+                            <i class="ni ni-ui-04"></i> Components
+                        </a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav">
+                    <li class="nav-item active active-pro">
+                        <a class="nav-link" href="~/examples/upgrade.html">
+                            <i class="ni ni-send text-dark"></i> Upgrade to PRO
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <!-- Navbar -->
+        <nav class="navbar navbar-top navbar-expand-md navbar-dark" id="navbar-main">
+            <div class="container-fluid">
+                <!-- Brand -->
+                <a class="h4 mb-0 text-white text-uppercase d-none d-lg-inline-block" href="~/index.html">Dashboard</a>
+
+                <!-- Search -->
+                <form class="navbar-search navbar-search-dark form-inline mr-3 d-none d-md-flex ml-lg-auto">
+                    <div class="form-group mb-0">
+                        <div class="input-group input-group-alternative">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                            </div>
+                            <input class="form-control" placeholder="Search" type="text">
+                        </div>
+                    </div>
+                </form>
+
+                <!-- User -->
+                <ul class="navbar-nav align-items-center d-none d-md-flex">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link pr-0" href="#" role="button" data-toggle="dropdown"
+                           aria-haspopup="true" aria-expanded="false">
+                            <div class="media align-items-center">
+                                <span class="avatar avatar-sm rounded-circle">
+                                    <img alt="Image placeholder" src="~/assets/img/theme/team-4-800x800.jpg">
+                                </span>
+                                <div class="media-body ml-2 d-none d-lg-block">
+                                    <span class="mb-0 text-sm font-weight-bold">Jessica Jones</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-arrow dropdown-menu-right">
+                            <div class="dropdown-header noti-title">
+                                <h6 class="text-overflow m-0">Welcome!</h6>
+                            </div>
+                            <a href="~/examples/profile.html" class="dropdown-item">
+                                <i class="ni ni-single-02"></i> <span>My profile</span>
+                            </a>
+                            <a href="~/examples/profile.html" class="dropdown-item">
+                                <i class="ni ni-settings-gear-65"></i> <span>Settings</span>
+                            </a>
+                            <a href="~/examples/profile.html" class="dropdown-item">
+                                <i class="ni ni-calendar-grid-58"></i> <span>Activity</span>
+                            </a>
+                            <a href="~/examples/profile.html" class="dropdown-item">
+                                <i class="ni ni-support-16"></i> <span>Support</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#!" class="dropdown-item">
+                                <i class="ni ni-user-run"></i> <span>Logout</span>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <!-- End Navbar -->
+        @if (ViewData["HideHeader"] == null || !(bool)ViewData["HideHeader"])
+        {
+            <!-- Header -->
+            <div class="header bg-gradient-primary pb-8 pt-5 pt-md-8">
+                <div class="container-fluid">
+                    <div class="header-body">
+                        @* <!-- Card stats -->
+                        <div class="row">
+                            <div class="col-xl-3 col-lg-6">
+                                <div class="card card-stats mb-4 mb-xl-0">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col">
+                                                <h5 class="card-title text-uppercase text-muted mb-0">Traffic</h5>
+                                                <span class="h2 font-weight-bold mb-0">350,897</span>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div class="icon icon-shape bg-danger text-white rounded-circle shadow">
+                                                    <i class="fas fa-chart-bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-lg-6">
+                                <div class="card card-stats mb-4 mb-xl-0">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col">
+                                                <h5 class="card-title text-uppercase text-muted mb-0">New users</h5>
+                                                <span class="h2 font-weight-bold mb-0">2,356</span>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div class="icon icon-shape bg-warning text-white rounded-circle shadow">
+                                                    <i class="fas fa-chart-pie"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <p class="mt-3 mb-0 text-muted text-sm">
+                                            <span class="text-danger mr-2"><i class="fas fa-arrow-down"></i> 3.48%</span>
+                                            <span class="text-nowrap">Since last week</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-lg-6">
+                                <div class="card card-stats mb-4 mb-xl-0">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col">
+                                                <h5 class="card-title text-uppercase text-muted mb-0">Sales</h5>
+                                                <span class="h2 font-weight-bold mb-0">924</span>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div class="icon icon-shape bg-yellow text-white rounded-circle shadow">
+                                                    <i class="fas fa-users"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <p class="mt-3 mb-0 text-muted text-sm">
+                                            <span class="text-warning mr-2"><i class="fas fa-arrow-down"></i> 1.10%</span>
+                                            <span class="text-nowrap">Since yesterday</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-lg-6">
+                                <div class="card card-stats mb-4 mb-xl-0">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col">
+                                                <h5 class="card-title text-uppercase text-muted mb-0">Performance</h5>
+                                                <span class="h2 font-weight-bold mb-0">49,65%</span>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div class="icon icon-shape bg-info text-white rounded-circle shadow">
+                                                    <i class="fas fa-percent"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <p class="mt-3 mb-0 text-muted text-sm">
+                                            <span class="text-success mr-2"><i class="fas fa-arrow-up"></i> 12%</span>
+                                            <span class="text-nowrap">Since last month</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> *@
+                        @* <div class="container mt-4">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="card bg-gradient-gray text-white">
+                                          <div class="card-body">
+                                            <h5 class="card-title">Products</h5>
+                                            <p class="card-text">@Model.TotalProducts</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card bg-success text-white">
+                                        <div class="card-body">
+                                            <h5 class="card-title">New Users</h5>
+                                            <p class="card-text">@Model.NewUsers</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card bg-warning text-dark">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Total Sales Orders</h5>
+                                            <p class="card-text">@Model.TotalSales</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card bg-danger text-white">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Performance</h5>
+                                            <p class="card-text">@Model.Performance %</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> *@
+
+                            @* <div class="row mt-5">
+                                <div class="col-md-6">
+                                    <h5>Sales Value (Last 6 Months)</h5>
+                                    <canvas id="salesChart"></canvas>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Total Orders (Last 6 Months)</h5>
+                                    <canvas id="ordersChart"></canvas>
+                                </div>
+                            </div> *@
+                        </div>
+                    </div>
+                </div>
+            
+        }
+
+        @RenderBody()
+        @RenderSection("Scripts", required: false)
+    </div>
+
+    <!-- Core -->
+    <script src="~/assets/js/plugins/jquery/dist/jquery.min.js"></script>
+    <script src="~/assets/js/plugins/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Optional JS -->
+    <script src="~/assets/js/plugins/chart.js/dist/Chart.min.js"></script>
+    <script src="~/assets/js/plugins/chart.js/dist/Chart.extension.js"></script>
+
+    <!-- Argon JS -->
+    <script src="~/assets/js/argon-dashboard.min.js?v=1.1.2"></script>
+    <script src="https://cdn.trackjs.com/agent/v3/latest/t.js"></script>
+    <script>
+        window.TrackJS && TrackJS.install({
+            token: "ee6fab19c5a04ac1a32a645abde4613a",
+            application: "argon-dashboard-free"
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+﻿@model List<API_CONSUME.Models.Category>
+@{
+    ViewData["Title"] = "Category List";
+}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Category List</h2>
+        <a asp-action="AddEdit" asp-controller="Category" class="btn btn-success">Add New Category</a>
+    </div>
+
+    <!-- Search Box -->
+    <div class="mb-3">
+        <div class="row">
+            <div class="col-md-4">
+                <input type="text" id="searchInput" class="form-control" placeholder="Search categories..." />
+            </div>
+            <div class="col-md-2">
+                <button type="button" id="clearSearch" class="btn btn-outline-secondary">Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Category ID</th>
+                <th>Category Name</th>
+                <th style="width: 150px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="categoryTableBody">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr class="category-row"
+                        data-categoryid="@item.CategoryId"
+                        data-name="@item.Name.ToLower()">
+                        <td>@item.CategoryId</td>
+                        <td>@item.Name</td>
+                        <td>
+                            <a asp-action="AddEdit" asp-controller="Category" asp-route-CategoryId="@item.CategoryId" class="btn btn-sm btn-primary">Edit</a>
+                            <a asp-action="Delete" asp-controller="Category" asp-route-Id="@item.CategoryId" class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure you want to delete this category?');">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr id="noDataRow">
+                    <td colspan="3" class="text-center text-muted">No Category found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- No Results Message (initially hidden) -->
+    <div id="noResults" class="text-center text-muted mt-3" style="display: none;">
+        <p>No categories match your search.</p>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        let searchTimeout;
+
+        // Search functionality
+        $('#searchInput').on('keyup', function() {
+            clearTimeout(searchTimeout);
+            const searchTerm = $(this).val().toLowerCase().trim();
+
+            // Debounce search to avoid too many calls
+            searchTimeout = setTimeout(function() {
+                filterTable(searchTerm);
+            }, 300);
+        });
+
+        // Clear search
+        $('#clearSearch').on('click', function() {
+            $('#searchInput').val('');
+            filterTable('');
+        });
+
+        function filterTable(searchTerm) {
+            const $rows = $('.category-row');
+            const $noDataRow = $('#noDataRow');
+            const $noResults = $('#noResults');
+            let visibleCount = 0;
+
+            if (searchTerm === '') {
+                // Show all rows
+                $rows.show();
+                $noResults.hide();
+
+                // Show/hide original "no data" message
+                if ($rows.length === 0) {
+                    $noDataRow.show();
+                } else {
+                    $noDataRow.hide();
+                }
+            } else {
+                // Filter rows
+                $rows.each(function() {
+                    const $row = $(this);
+                    const categoryId = $row.data('categoryid').toString();
+                    const categoryName = $row.data('name');
+
+                    if (categoryId.includes(searchTerm) || categoryName.includes(searchTerm)) {
+                        $row.show();
+                        visibleCount++;
+                    } else {
+                        $row.hide();
+                    }
+                });
+
+                // Hide original "no data" row during search
+                $noDataRow.hide();
+
+                // Show "no results" message if no matches
+                if (visibleCount === 0) {
+                    $noResults.show();
+                } else {
+                    $noResults.hide();
+                }
+            }
+        }
+    });
+</script>

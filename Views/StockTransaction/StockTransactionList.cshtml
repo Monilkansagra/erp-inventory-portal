@@ -1,0 +1,52 @@
+﻿@model List<StockTransaction>
+
+@{
+    ViewData["Title"] = "StockTransaction List";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">StockTransaction List</h2>
+        <a asp-action="AddEdit" asp-controller="StockTransaction" class="btn btn-success">Add New StockTransaction</a>
+    </div>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>TransactionId </th>
+                <th>ProductId </th>
+                <th>QuantityChange </th>
+                <th>TransactionType </th>
+                <th>TransactionDate </th>
+                <th style="width: 150px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.TransactionId</td>
+                        <td>@item.ProductId</td>
+                        <td>@item.QuantityChange</td>
+                        <td>@item.TransactionType</td>
+                        <td>@item.TransactionDate</td>
+                        <td>
+                            <a asp-action="AddEdit" asp-controller="StockTransaction" asp-route-id="@item.TransactionId" class="btn btn-sm btn-primary">Edit</a>
+                            <a asp-action="Delete" asp-controller="StockTransaction" asp-route-id="@item.TransactionId" class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure you want to delete this state?');">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-center text-muted">No Caterogry found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

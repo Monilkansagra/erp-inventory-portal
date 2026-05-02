@@ -1,0 +1,17 @@
+﻿@{
+    var layout = "_Layout"; // default layout
+
+    if (User.Identity.IsAuthenticated)
+    {
+        if (User.IsInRole("Admin"))
+        {
+            layout = "_Layout"; // Admin layout
+        }
+        else if (User.IsInRole("Customer"))
+        {
+            layout = "_CustomerLayout"; // Customer layout
+        }
+    }
+
+    Layout = $"~/Views/Shared/{layout}.cshtml";
+}

@@ -1,0 +1,60 @@
+﻿@model List<Product>
+
+
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Product List</h2>
+        <a asp-action="AddEdit" asp-controller="Product" class="btn btn-success">Add New Product</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover tab-pane">
+            <thead class="table-dark">
+                <tr>
+                    <th>Product Name</th>
+                    <th>Product Code</th>
+                    <th>Description</th>
+                    <th>UnitPrice</th>
+                    <th>CurrentStock</th>
+                    <th>MinimumStock</th>
+                    <th>CategoryId</th>
+                    <th>ProductImage</th>
+                    <th style="width: 150px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.ProductCode</td>
+                            <td>@item.Description</td>
+                            <td>@item.UnitPrice</td>
+                            <td>@item.CurrentStock</td>
+                            <td>@item.MinimumStock</td>
+                            <td>@item.CategoryId</td>
+                            <td>
+                                <img src="http://localhost:5047/api/Image/@item.ProductImage" width="100px" />
+                            </td>
+
+                            <td>
+                                <a asp-action="AddEdit" asp-controller="Product" asp-route-id="@item.ProductId" class="btn btn-sm btn-primary">Edit</a>
+                                <a asp-action="Delete" asp-controller="Product" asp-route-id="@item.ProductId" class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Are you sure you want to delete this state?');">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">No Product found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

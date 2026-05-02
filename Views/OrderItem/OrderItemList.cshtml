@@ -1,0 +1,54 @@
+﻿@model List<OrderItem>
+
+@{
+    ViewData["Title"] = "OrderItem List";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">OrderItem List</h2>
+        <a asp-action="AddEdit" asp-controller="OrderItem" class="btn btn-success">Add New OrderItem List</a>
+    </div>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>OrderItem ID</th>
+                <th>ProductId</th>
+                <th>Quantity</th>
+                <th>UnitPrice</th>
+                <th>PurchaseOrderId</th>
+                <th>SalesOrderId</th>
+                <th style="width: 150px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.OrderItemId</td>
+                        <td>@item.ProductId</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.UnitPrice</td>
+                        <td>@item.PurchaseOrderId</td>
+                        <td>@item.SalesOrderId</td>
+                        <td>
+                            <a asp-action="AddEdit" asp-controller="OrderItem" asp-route-id="@item.OrderItemId" class="btn btn-sm btn-primary">Edit</a>
+                            <a asp-action="Delete" asp-controller="OrderItem" asp-route-id="@item.OrderItemId" class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure you want to delete this state?');">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-center text-muted">No Caterogry found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
